@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Route Planner (TSP)</title>
+
+  <!-- Leaflet CSS -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.3/dist/leaflet.css"
+    integrity="sha256-sA+e2qLZtHhT7xg5WRhZqZKZmfD+etdV2zA/1bIU2aM="
+    crossorigin=""
+  />
+
+  <!-- Your custom CSS -->
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      width: 80%;
+      margin: 0 auto;
+    }
+    h1 {
+      text-align: center;
+      margin-top: 20px;
+    }
+    .form-container {
+      margin-bottom: 20px;
+    }
+    #map {
+      height: 400px;
+      width: 100%;
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .input-group {
+      display: flex;
+      margin: 10px 0;
+    }
+    input {
+      margin: 0 5px;
+      padding: 8px;
+      font-size: 14px;
+    }
+    button {
+      margin-top: 10px;
+      padding: 10px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Smart Route Planner (TSP)</h1>
+    <div class="form-container">
+      <form id="locationForm">
+        <div id="inputs">
+          <div class="input-group">
+            <input type="text" placeholder="Latitude" name="lat" required />
+            <input type="text" placeholder="Longitude" name="lng" required />
+          </div>
+        </div>
+        <button type="button" id="addMoreButton">Add More</button>
+        <button type="submit">Solve TSP</button>
+      </form>
+    </div>
+    <div id="map"></div>
+  </div>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.3/dist/leaflet.js" integrity="sha256-o9N1jXw5NACw4PvzvPdt3sJHnZpK6q07pF4xt+fRQnM=" crossorigin=""></script>
+
+  <!-- Your custom JavaScript -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const form = document.getElementById("locationForm");
+      const inputContainer = document.getElementById("inputs");
+      const addMoreButton = document.getElementById("addMoreButton");
+
+      let locations = [];
+
+      // Initialize the map
+      let map = L.map('map').setView([20, 0], 2); // Set initial view
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap contributors'
+      }).addTo(map);
+
+      // Function to add a marker to the map
+      function addMarker(lat, lng) {
+        L.marker([lat, lng]).addTo(map).bindPopup(`Lat: ${lat}, Lng: ${lng}`).openPopup();
+      }
+
+      // Event listener to add more location inputs
+      addMoreButton.addEventListener('click', () => {
+        const inputHtml = `
+          <div class="input-group">
+            <input type="text" placeholder="Latitude" name="lat" required />
+            <input type="text" placeholder="Longitude" name="lng" required />
+          </div>
+        `;
+        inputContainer.innerHTML += inputHtml; // Add the new input fields
+      });
+
+      // Handle form submission
+      form.addEventListener("submit", function (event) {
+        event.preventDefault(); // Prevent the form from refreshing the page
+
+        const inputs = inputContainer.querySelectorAll("input");
+        locations = []; // Clear the locations array
+
+        // Collect latitude and longitude values
+        for (let i = 0; i < inputs.length; i += 2) {
+          const lat = parseFloat(inputs[i].value);
+          const lng = parseFloat(inputs[i + 1].value);
+          if (!isNaN(lat) && !isNaN(lng)) {
+            locations.push({ lat, lng });
+            addMarker(lat, lng); // Add marker on the map
+          }
+        }
+
+        // Display locations for testing (you can implement TSP algorithm here)
+        console.log("Locations:", locations);
+
+        // Show alert to simulate solving TSP
+        alert("Locations collected! Implement TSP optimization logic here.");
+      });
+    });
+  </script>
+</body>
+</html>
